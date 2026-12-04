@@ -131,6 +131,7 @@ lab/            The web app (Node 22, no framework)
   public/         Front end, including story.html (scrollytelling) and screenshots
 llm-service/    Cloud Run service for the local LLM stage (Qwen2.5-1.5B-Instruct Q4_K_M)
 experiments/    Scripts used for the investigation (dataset build, re-reader training, ONNX export, probes)
+  laya/           Cross-evaluation of Laya (open-source, Jev-compatible) on bench-v1 (in progress)
   kge-eval/       @ruvector/kge: subgraph builds, training runs, ComplEx reference, compose, Jev re-rank, ANN checks
   graph-cascade/  CFPB and FixMyStreet studies: data prep, typesafe and Jev stages, count and KGE priors, cascade tuning
 receipts/       Raw outputs from benchmark runs, plus the kge-eval and graph-cascade write-ups and results

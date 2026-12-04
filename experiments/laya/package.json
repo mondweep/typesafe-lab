@@ -1,0 +1,13 @@
+{
+  "name": "typesafe-lab-laya",
+  "private": true,
+  "type": "module",
+  "description": "Cross-evaluation of Laya (open-source, Jev-compatible System 1 model) on the lab's benchmarks",
+  "scripts": {
+    "bench": "node run-laya-bench.mjs",
+    "compare": "node compare.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "@receptron/laya": "0.2.0" },
+  "license": "Apache-2.0"
+}

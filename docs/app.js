@@ -54,7 +54,14 @@ $('r-panels').innerHTML = KINDS.map((k) => `<div class="panel" id="rp-${k}"><h3>
   <div>Episode<b data-f="ep">–</b></div><div>Memory<b data-f="mem">–</b></div></div>
   <div class="small" data-f="info">Waiting</div></div>`).join('');
 $('r-legend').innerHTML = legendHTML(KINDS, ['Live in this tab', 'Published, same seed']);
-const R = { runs: {}, workers: [], metric: 'train' };
+const R = { runs: {}, workers: [], metric: 'train', sel: new Set(KINDS), paused: false };
+$('r-stores').innerHTML = KINDS.map((k) => `<button data-k="${k}" aria-pressed="true"><i class="dot" style="background:${colour(k)};display:inline-block;margin-inline-end:6px"></i>${esc(SHORT[k])}</button>`).join('');
+$('r-stores').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+  const k = b.dataset.k; if (R.sel.has(k)) { if (R.sel.size > 1) R.sel.delete(k); } else R.sel.add(k);
+  $('r-stores').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', R.sel.has(x.dataset.k)));
+  if (!R.workers.length) KINDS.forEach((kk) => $('rp-' + kk).classList.toggle('off', !R.sel.has(kk))); drawRaceChart();
+}));
+$('r-pause').onclick = () => { R.paused = !R.paused; $('r-pause').textContent = R.paused ? 'Play the cars' : 'Pause the cars'; };
 const trackCache = new Map();
 function trackImage(ti, cv) {
   const key = ti + ':' + cv.width;
@@ -95,7 +102,7 @@ function drawRace(k, t) {
 }
 let rt = 0, rlast = 0;
 function raceLoop(ts) {
-  const dt = Math.min(100, ts - (rlast || ts)); rlast = ts; rt += dt * 0.06;
+  const dt = Math.min(100, ts - (rlast || ts)); rlast = ts; if (!R.paused) rt += dt * 0.06;
   let maxN = 0;
   for (const k of KINDS) { const run = R.runs[k], ep = $('r-ckpt').value === 'latest' ? run?.lastEp : +$('r-ckpt').value;
     const d = run?.byEp?.[ep]?.find((x) => x.ti === +$('r-circuit').value); if (d) maxN = Math.max(maxN, d.path.length / 3); }
@@ -114,22 +121,23 @@ function ckptOptions() {
 function drawRaceChart() {
   const seed = +$('r-seed').value, len = +$('r-len').value, held = R.metric === 'held';
   const series = [];
-  if (PUB_R) for (const k of KINDS) series.push({ c: colour(k), dash: 1, pts: PUB_R[k][seed].pts.filter((p) => p[0] <= len).map((p) => [p[0], (held ? p[2] : p[1]) * 100]) });
+  if (PUB_R) for (const k of KINDS.filter((x) => R.sel.has(x))) series.push({ c: colour(k), dash: 1, pts: PUB_R[k][seed].pts.filter((p) => p[0] <= len).map((p) => [p[0], (held ? p[2] : p[1]) * 100]) });
   for (const k of KINDS) if (R.runs[k]) series.push({ c: colour(k), pts: R.runs[k].rows.map((r) => [r.episode, (held ? r.heldOutLap : r.trainLap) * 100]) });
   chart($('r-chart'), series, { x0: 0, x1: len, y0: 0, y1: 100, step: 25, fy: (v) => Math.round(v) + '%', xl: 'Training episodes', yl: held ? 'Lap completed, unseen circuits' : 'Lap completed, training circuits' });
 }
 for (const [id, m] of [['r-m-train', 'train'], ['r-m-held', 'held']]) $(id).onclick = () => { R.metric = m; $('r-m-train').setAttribute('aria-pressed', m === 'train'); $('r-m-held').setAttribute('aria-pressed', m === 'held'); drawRaceChart(); };
 $('r-seed').onchange = $('r-len').onchange = drawRaceChart;
 const rset = (k, f, v) => { const el = document.querySelector(`#rp-${k} [data-f=${f}]`); if (el) el.textContent = v; };
-function stopRace() { R.workers.forEach((w) => w.terminate()); R.workers = []; $('r-run').disabled = false; $('r-stop').disabled = true; }
-$('r-stop').onclick = () => { stopRace(); $('r-status').textContent = 'Stopped.'; };
+function stopRace() { R.workers.forEach((w) => w.terminate()); R.workers = []; $('r-run').disabled = false; $('r-stop').disabled = true; $('r-stores').querySelectorAll('button').forEach((b) => (b.disabled = false)); }
+$('r-stop').onclick = () => { stopRace(); $('r-status').textContent = 'Stopped. The cars show the last checkpoint each store reached. Change the stores or seed and press Run again.'; };
 $('r-run').onclick = () => {
   stopRace(); R.runs = {}; rt = 0;
-  const seed = +$('r-seed').value, episodes = +$('r-len').value;
-  $('r-run').disabled = true; $('r-stop').disabled = false;
-  $('r-status').textContent = `Running seed ${seed}, ${episodes} episodes, all four stores at once.`;
+  const seed = +$('r-seed').value, episodes = +$('r-len').value, kinds = KINDS.filter((k) => R.sel.has(k));
+  $('r-run').disabled = true; $('r-stop').disabled = false; $('r-stores').querySelectorAll('button').forEach((b) => (b.disabled = true));
+  KINDS.forEach((k) => { $('rp-' + k).classList.toggle('off', !R.sel.has(k)); if (!R.sel.has(k)) { ['train', 'held', 'ep', 'mem'].forEach((f) => rset(k, f, '–')); rset(k, 'info', 'Not in this run'); } });
+  $('r-status').textContent = `Running seed ${seed}, ${episodes} episodes: ${kinds.map((k) => SHORT[k]).join(', ')}. Press Stop the run at any time.`;
   let done = 0;
-  for (const k of KINDS) {
+  for (const k of kinds) {
     const w = new Worker(new URL('./race-worker.js', import.meta.url), { type: 'module' });
     R.workers.push(w); R.runs[k] = { rows: [], byEp: {}, lastEp: 0 };
     ['train', 'held', 'ep', 'mem'].forEach((f) => rset(k, f, '–'));
@@ -147,12 +155,12 @@ $('r-run').onclick = () => {
         drawRaceChart();
       } else if (m.type === 'done') {
         done++; rset(k, 'info', `${run.backend}. Finished in ${Math.round(m.seconds)} s.`);
-        if (done === KINDS.length) {
+        if (done === kinds.length) {
           stopRace();
-          const ex = R.runs.exact.match;
-          $('r-status').textContent = `All four finished. ${ex === true ? 'The exact-search run matched the published numbers at every checkpoint.' : ex === false ? 'The exact-search run differed from the published numbers; please tell us which browser you used.' : ''}`;
+          const ex = R.runs.exact?.match;
+          $('r-status').textContent = `Finished. The cars now replay their drive from the latest checkpoint; pick another checkpoint or circuit above, or pause them. ${ex === true ? 'The exact-search run matched the published numbers at every checkpoint.' : ex === false ? 'The exact-search run differed from the published numbers; please tell us which browser you used.' : ''}`;
         }
-      } else if (m.type === 'error') { rset(k, 'info', 'Could not run: ' + m.text); done++; }
+      } else if (m.type === 'error') { rset(k, 'info', 'Could not run: ' + m.text); if (++done === kinds.length) stopRace(); }
     };
     w.onerror = (e) => rset(k, 'info', 'Could not start: ' + (e.message || 'blocked by the browser'));
     w.postMessage({ kind: k, seed, episodes, every: 25 });

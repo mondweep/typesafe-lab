@@ -40,6 +40,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .panel{background:var(--card);border-radius:12px;padding:12px}
 .panel canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:8px;background:light-dark(#2f5d34,#17301b)}
+.panel.off{opacity:.45}
 .panel h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;margin:0 0 8px;display:flex;gap:8px;align-items:center}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:14px;margin-top:8px}
@@ -84,14 +85,16 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mute)}
     <p>The car has nine distance sensors and picks one of nine actions (steer left, straight or right, combined with brake, coast or accelerate). At each moment it looks up the 12 most similar moments in its memory and repeats what went best. It trains on four circuits. Two circuits, hairpins and cone-twister, are never driven in training. Every 25 episodes it drives all six from three grid slots with no exploration, and that is what the chart measures.</p>
     <p class="small">This chapter is fully live. The simulator is the same JavaScript file as in the repository, so no replay is needed. The dashed lines are the published run for the same seed.</p>
     <div class="ctrls">
+      <div><div class="small" style="margin-bottom:4px">Stores to run (tap to include or leave out)</div><div class="chips" id="r-stores"></div></div>
       <label>Seed (published runs used 1 to 8)<select id="r-seed"></select></label>
       <label>Length<select id="r-len"><option value="300">Full, 300 episodes (as published)</option><option value="100">Quick, 100 episodes</option></select></label>
       <label>Circuit to watch<select id="r-circuit"></select></label>
       <label>Checkpoint to watch<select id="r-ckpt"><option value="latest">Latest</option></select></label>
-      <button class="go" id="r-run">Run all four stores</button>
-      <button id="r-stop" disabled>Stop</button>
+      <button class="go" id="r-run">Run the selected stores</button>
+      <button id="r-stop" disabled>Stop the run</button>
+      <button id="r-pause">Pause the cars</button>
     </div>
-    <p class="status small" id="r-status">Press Run to start. On a laptop the full run takes under a minute; pgvector, which runs a whole Postgres database in the tab, is the slowest. When it finishes, pick an earlier checkpoint to see how the driving improved.</p>
+    <p class="status small" id="r-status">Pick the stores you want to show, then press Run. On a laptop a full run takes under a minute; pgvector, which runs a whole Postgres database in the tab, is the slowest. You can stop a run at any time. Once it finishes, the cars keep replaying their drive from the latest checkpoint: pick an earlier checkpoint to see how the driving improved.</p>
     <div class="grid4" id="r-panels"></div>
     <div class="ctrls" style="margin-top:22px">
       <div class="seg" role="group" aria-label="Which circuits to chart"><button id="r-m-train" aria-pressed="true">Training circuits</button><button id="r-m-held" aria-pressed="false">Unseen circuits</button></div>

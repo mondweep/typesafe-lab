@@ -14,6 +14,9 @@ import gymnasium as gym
 import highway_env  # noqa: F401  registers the environments
 
 warnings.filterwarnings("ignore")
+# RECORD=1 also saves what the cars did in the first evaluation drive of each test track at the first,
+# middle and last checkpoint, for the browser replay. Recording only reads the simulator, so results are unchanged.
+RECORD = os.environ.get("RECORD") == "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 scenario, kind, seed = sys.argv[1], sys.argv[2], int(sys.argv[3])
 
@@ -63,14 +66,31 @@ def choose(s, eps, na):
     q = np.where(den > 0, num / np.maximum(den, 1e-9), -np.inf)
     return int(np.argmax(q)) if np.isfinite(q).any() else na // 2
 
-def episode(name, ep_seed, eps, learn):
+def road_geometry(e):
+    lanes = []
+    for lane in e.unwrapped.road.network.lanes_list():
+        n = max(2, int(lane.length / 2))
+        pts = [[round(float(c), 2) for c in lane.position(s, 0)] for s in np.linspace(0, lane.length, n)]
+        lanes.append(dict(w=round(float(lane.width_at(0)), 2), p=pts))
+    return lanes
+
+def snapshot(e):
+    u = e.unwrapped; out = []
+    for v in [u.vehicle] + [x for x in u.road.vehicles if x is not u.vehicle] + list(u.road.objects):
+        out.append([round(float(v.position[0]), 2), round(float(v.position[1]), 2), round(float(v.heading), 3),
+                    round(float(getattr(v, "LENGTH", 5)), 1), round(float(getattr(v, "WIDTH", 2)), 1), int(bool(getattr(v, "crashed", False)))])
+    return out
+
+def episode(name, ep_seed, eps, learn, rec=None):
     e = env(name); o, _ = e.reset(seed=int(ep_seed)); na = n_actions(e)
     S, A, Rw = [], [], []; done = False; crashed = False
+    if rec is not None: rec["frames"].append(snapshot(e))
     while not done:
         s = [round(float(x), 4) for x in np.asarray(o, dtype=np.float32).ravel()]
         a = choose(s, eps, na)
         o, r, term, trunc, inf = e.step(to_env_action(a))
         S.append(s); A.append(a); Rw.append(float(r)); done = term or trunc
+        if rec is not None: rec["frames"].append(snapshot(e)); rec["actions"].append(a); rec["rewards"].append(round(float(r), 3))
         crashed = crashed or bool(inf.get("crashed", False)) or (term and not trunc)
     if learn:
         G, acc = [0.0] * len(S), 0.0
@@ -80,11 +100,17 @@ def episode(name, ep_seed, eps, learn):
     return dict(ret=sum(Rw), steps=len(S), crashed=crashed)
 
 evals, mem_size, t0 = [], 0, time.time()
+replay = dict(scenario=scenario, kind=kind, seed=seed, roads={}, drives=[])
+REC_AT = {0, (SCEN["episodes"] // SCEN["every"] // 2) * SCEN["every"], SCEN["episodes"]}
 def evaluate(ep):
     lat.clear(); per = []
     for name in SCEN["test"]:
         for j in range(SCEN["eval_eps"]):
-            r = episode(name, 10_000 + 100 * j + seed, 0, False)  # traffic seeds never used in training
+            rec = dict(episode=ep, env=name, unseen=name in SCEN["unseen"], memSize=mem_size, frames=[], actions=[], rewards=[]) if RECORD and j == 0 and ep in REC_AT else None
+            r = episode(name, 10_000 + 100 * j + seed, 0, False, rec)  # traffic seeds never used in training
+            if rec is not None:
+                rec.update(ret=round(r["ret"], 2), crashed=r["crashed"]); replay["drives"].append(rec)
+                if name not in replay["roads"]: replay["roads"][name] = road_geometry(env(name))
             per.append(dict(env=name, unseen=name in SCEN["unseen"], **r))
     seen = [p for p in per if not p["unseen"]]; un = [p for p in per if p["unseen"]]
     row = dict(episode=ep, memSize=mem_size,
@@ -102,8 +128,12 @@ for ep in range(1, SCEN["episodes"] + 1):
     r = episode(name, int(rng.integers(1, 9000)), eps, True); mem_size += r["steps"]
     if ep % SCEN["every"] == 0: evaluate(ep)
 fin = call(op="info")
-os.makedirs(os.path.join(HERE, "..", "results", "highway"), exist_ok=True)
+RES = "highway-replay" if RECORD else "highway"
+os.makedirs(os.path.join(HERE, "..", "results", RES), exist_ok=True)
 json.dump(dict(scenario=scenario, kind=kind, seed=seed, backend=fin["name"], version=fin["version"], sona=fin["sona"],
                K=K, GAMMA=GAMMA, evals=evals, wallSeconds=time.time() - t0, highway_env=highway_env.__version__ if hasattr(highway_env, "__version__") else None),
-          open(os.path.join(HERE, "..", "results", "highway", f"{scenario}-{kind}-s{seed}.json"), "w"), indent=1)
+          open(os.path.join(HERE, "..", "results", RES, f"{scenario}-{kind}-s{seed}" + (".result.json" if RECORD else ".json")), "w"), indent=1)
+if RECORD:
+    os.makedirs(os.path.join(HERE, "..", "results", "highway-replay"), exist_ok=True)
+    json.dump(replay, open(os.path.join(HERE, "..", "results", "highway-replay", f"{scenario}-{kind}-s{seed}.json"), "w"), separators=(",", ":"))
 call(op="close")

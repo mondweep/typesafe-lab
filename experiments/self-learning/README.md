@@ -167,3 +167,8 @@ DATASET=banking77 ...   # see Banking77 above
 PGUSER=root PGDATABASE=bench bash highway/run-all.sh   # needs pip install highway-env
 python3 summarize.py
 ```
+
+
+## Browser demo (live runs and replay)
+
+`docs/` at the repository root holds an interactive page for Chapters 9 and 10: the racing agent runs live in the browser against browser builds of all four stores, and the highway-env scenarios run live through Pyodide or as a replay. `highway/record-all.sh` re-runs seed 1 of every scenario and store with `RECORD=1` and writes the drives to `results/highway-replay/` (results go to `*.result.json` there, so the published results are untouched). In that rerun, exact search reproduced the published numbers exactly; the HNSW stores came out slightly different, as approximate search does from run to run. In browser tests, a full live racetrack run with exact search (Pyodide) and the racing chapter both matched the published numbers at every checkpoint.

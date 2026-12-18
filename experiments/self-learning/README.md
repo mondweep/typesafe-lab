@@ -101,8 +101,8 @@ architecture rather than learning.
 - **"It becomes faster with use": not supported.** Latency and recall were flat across
   repeated passes. ruVector is faster than pgvector from the first query, for architectural
   reasons, not because it learned.
-- A conventional learned model (logistic regression) beat every memory arm on CLINC150 by
-  7 points once it had 2,400+ examples: the gap to beat is learning *on top of* the store.
+- A conventional learned model (logistic regression) beat every memory arm on CLINC150 by 8-10
+  points once it had 2,400+ examples: the gap to beat is learning *on top of* the store.
 
 Limits: one simulator and one public dataset; LSA instead of a pretrained sentence model;
 SONA used through its public Node API with its documented knobs, not via ruVector's other

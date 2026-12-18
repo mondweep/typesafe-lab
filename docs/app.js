@@ -61,6 +61,15 @@ $('r-stores').querySelectorAll('button').forEach((b) => (b.onclick = () => {
   $('r-stores').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', R.sel.has(x.dataset.k)));
   if (!R.workers.length) KINDS.forEach((kk) => $('rp-' + kk).classList.toggle('off', !R.sel.has(kk))); drawRaceChart();
 }));
+// The three HNSW stores fetch WebAssembly from the npm mirror on cdn.jsdelivr.net. Where a page's sandbox blocks that
+// (as on claude.ai), only exact search runs here and the others point to the full copy.
+const cdnCheck = fetch('https://cdn.jsdelivr.net/npm/@ruvector/wasm@0.2.1/package.json').then((r) => r.ok).catch(() => false).then((ok) => {
+  if (ok) return;
+  $('r-offsite').hidden = false; R.sel = new Set(['exact']);
+  $('r-stores').querySelectorAll('button').forEach((b) => { const on = b.dataset.k === 'exact'; b.setAttribute('aria-pressed', on); if (!on) { b.disabled = true; b.dataset.locked = '1'; } });
+  KINDS.forEach((k) => { if (k !== 'exact') { $('rp-' + k).classList.add('off'); rset(k, 'info', 'Runs in the full version linked above'); } });
+  drawRaceChart();
+});
 $('r-pause').onclick = () => { R.paused = !R.paused; $('r-pause').textContent = R.paused ? 'Play the cars' : 'Pause the cars'; };
 const trackCache = new Map();
 function trackImage(ti, cv) {
@@ -128,13 +137,13 @@ function drawRaceChart() {
 for (const [id, m] of [['r-m-train', 'train'], ['r-m-held', 'held']]) $(id).onclick = () => { R.metric = m; $('r-m-train').setAttribute('aria-pressed', m === 'train'); $('r-m-held').setAttribute('aria-pressed', m === 'held'); drawRaceChart(); };
 $('r-seed').onchange = $('r-len').onchange = drawRaceChart;
 const rset = (k, f, v) => { const el = document.querySelector(`#rp-${k} [data-f=${f}]`); if (el) el.textContent = v; };
-function stopRace() { R.workers.forEach((w) => w.terminate()); R.workers = []; $('r-run').disabled = false; $('r-stop').disabled = true; $('r-stores').querySelectorAll('button').forEach((b) => (b.disabled = false)); }
+function stopRace() { R.workers.forEach((w) => w.terminate()); R.workers = []; $('r-run').disabled = false; $('r-stop').disabled = true; $('r-stores').querySelectorAll('button').forEach((b) => (b.disabled = !!b.dataset.locked)); }
 $('r-stop').onclick = () => { stopRace(); $('r-status').textContent = 'Stopped. The cars show the last checkpoint each store reached. Change the stores or seed and press Run again.'; };
 $('r-run').onclick = () => {
   stopRace(); R.runs = {}; rt = 0;
   const seed = +$('r-seed').value, episodes = +$('r-len').value, kinds = KINDS.filter((k) => R.sel.has(k));
   $('r-run').disabled = true; $('r-stop').disabled = false; $('r-stores').querySelectorAll('button').forEach((b) => (b.disabled = true));
-  KINDS.forEach((k) => { $('rp-' + k).classList.toggle('off', !R.sel.has(k)); if (!R.sel.has(k)) { ['train', 'held', 'ep', 'mem'].forEach((f) => rset(k, f, '–')); rset(k, 'info', 'Not in this run'); } });
+  KINDS.forEach((k) => { $('rp-' + k).classList.toggle('off', !R.sel.has(k)); if (!R.sel.has(k)) { ['train', 'held', 'ep', 'mem'].forEach((f) => rset(k, f, '–')); rset(k, 'info', $('r-offsite').hidden ? 'Not in this run' : 'Runs in the full version linked above'); } });
   $('r-status').textContent = `Running seed ${seed}, ${episodes} episodes: ${kinds.map((k) => SHORT[k]).join(', ')}. Press Stop the run at any time.`;
   let done = 0;
   for (const k of kinds) {

@@ -94,6 +94,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mute)}
       <button id="r-stop" disabled>Stop the run</button>
       <button id="r-pause">Pause the cars</button>
     </div>
+    <div id="r-offsite" class="note" hidden><strong>On this page only exact search can run.</strong> The page's sandbox blocks the WebAssembly files that pgvector, ruVector and ruVector + SONA need. <a href="https://mondweep.github.io/typesafe-lab/#racing">Run all four in the full version</a>, served from the project's public repository with the same code, or run it on your own computer as described under <a href="#verify">Verify it yourself</a>.</div>
     <p class="status small" id="r-status">Pick the stores you want to show, then press Run. On a laptop a full run takes under a minute; pgvector, which runs a whole Postgres database in the tab, is the slowest. You can stop a run at any time. Once it finishes, the cars keep replaying their drive from the latest checkpoint: pick an earlier checkpoint to see how the driving improved.</p>
     <div class="grid4" id="r-panels"></div>
     <div class="ctrls" style="margin-top:22px">

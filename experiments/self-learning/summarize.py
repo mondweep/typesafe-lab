@@ -30,3 +30,29 @@ for f in sorted(glob.glob(f"{R}/clinc/*-s1.json")) + [f"{R}/clinc/logreg.json"]:
     print(f"  {d['kind']:14s}", " ".join(f"{c['feedbackItems']}:{c['testAccuracy']*100:.1f}" for c in d["curve"]))
 summ["ann"] = json.load(open(f"{R}/clinc/ann-repeat.json"))
 json.dump(summ, open(f"{R}/summary.json", "w"), indent=1)
+
+# ---- extension: highway-env scenarios and Banking77 ----
+print("\nHIGHWAY-ENV: mean evaluation return (95% CI over seeds); start -> last 3 checkpoints")
+summ["highway"] = {}
+for sc in ["racetrack", "highway", "merge", "roundabout"]:
+    summ["highway"][sc] = {}
+    for a in arms:
+        runs = [json.load(open(f)) for f in sorted(glob.glob(f"{R}/highway/{sc}-{a}-s[0-9]*.json"))]
+        if not runs: continue
+        start = [r["evals"][0]["ret"] for r in runs]
+        late = [st.mean(e["ret"] for e in r["evals"][-3:]) for r in runs]
+        crash = [st.mean(e["crashRate"] for e in r["evals"][-3:]) for r in runs]
+        un = [st.mean(e["unseenRet"] for e in r["evals"][-3:]) for r in runs if r["evals"][-1].get("unseenRet") is not None]
+        unstart = [r["evals"][0]["unseenRet"] for r in runs if r["evals"][0].get("unseenRet") is not None]
+        curve = [{"episode": e["episode"], "ret": st.mean(r["evals"][j]["ret"] for r in runs)} for j, e in enumerate(runs[0]["evals"])]
+        summ["highway"][sc][a] = {"seeds": len(runs), "start": ci(start), "late": ci(late), "lateCrash": st.mean(crash),
+                                  "unseenStart": ci(unstart) if unstart else None, "unseenLate": ci(un) if un else None, "curve": curve}
+        s = summ["highway"][sc][a]
+        print(f"  {sc:10s} {a:14s} n={len(runs)} start {s['start'][0]:6.1f} -> late {s['late'][0]:6.1f} ±{s['late'][1]:5.1f}  crash {s['lateCrash']:.2f}"
+              + (f"  unseen {s['unseenStart'][0]:6.1f} -> {s['unseenLate'][0]:6.1f} ±{s['unseenLate'][1]:5.1f}" if un else ""))
+print("\nBANKING77 stream: test accuracy by feedback items")
+summ["banking77"] = {}
+for f in sorted(glob.glob(f"{R}/banking77/*-s1.json")) + glob.glob(f"{R}/banking77/logreg.json"):
+    d = json.load(open(f)); summ["banking77"][d["kind"]] = d["curve"]
+    print(f"  {d['kind']:14s}", " ".join(f"{c['feedbackItems']}:{c['testAccuracy']*100:.1f}" for c in d["curve"]))
+json.dump(summ, open(f"{R}/summary.json", "w"), indent=1)

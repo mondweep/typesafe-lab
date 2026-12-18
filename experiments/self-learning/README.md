@@ -110,6 +110,48 @@ research surfaces (GNN re-ranking, MRAgent graph reconstruction, Darwin tuning),
 README describes as not automatic. See the project write-up for further public datasets to
 extend this.
 
+## Extension (same day): public driving scenarios and Banking77
+
+### highway-env ([`highway/`](highway))
+
+The same episodic-memory agent, driven from Python through [`memserver.mjs`](memserver.mjs) so it
+uses the identical Node backends, on four public [highway-env](https://highway-env.farama.org/)
+1.12 scenarios. `racetrack` trains on `racetrack-v1` and `racetrack-large-v1` and is also
+tested on `racetrack-oval-v1`, which it never drives in training (5 steering levels,
+occupancy-grid observation, 40 s episodes). `highway`, `merge` and `roundabout` use traffic
+seeds never seen in training (5 meta-actions, kinematics observation). 4 seeds per arm, 64 runs.
+Mean evaluation return, average of the last three checkpoints (±95% CI):
+
+| Scenario | Before training | exact | pgvector | ruVector | ruVector + SONA |
+|---|---|---|---|---|---|
+| racetrack (trained circuits) | 42.3 | 95.1 ± 7.4 | 91.1 ± 14.7 | 85.0 ± 8.5 | 93.0 ± 5.5 |
+| racetrack-oval (unseen) | 37.9 | 126.0 ± 20.1 | 111.8 ± 13.3 | 124.3 ± 27.0 | 124.4 ± 15.4 |
+| highway | 9.9 | 17.8 ± 0.9 | 16.9 ± 1.8 | 17.4 ± 1.3 | 17.4 ± 1.3 |
+| merge | 6.6 | 12.1 ± 0.5 | 12.1 ± 0.6 | 12.0 ± 0.5 | 12.0 ± 0.5 |
+| roundabout | 7.1 | 9.0 ± 0.7 | 8.9 ± 0.7 | 9.0 ± 0.8 | 9.0 ± 0.7 |
+
+Every scenario improves with use, by the same amount on every store. The logged `crashRate`
+counts any termination, including reaching the end of the merge road, so use returns, not that field.
+
+### Banking77
+
+Same feedback stream as CLINC150 (`DATASET=banking77 node clinc/stream.mjs <arm> 1`), 10,003
+training requests, 77 banking intents, 1,500 held-out test requests:
+
+| Feedback items | 150 | 1,200 | 4,800 | 10,003 |
+|---|---|---|---|---|
+| exact | 36.3% | 68.5% | 81.3% | 84.6% |
+| pgvector | 36.3% | 68.5% | 81.3% | 84.6% |
+| ruVector | 36.3% | 68.5% | 81.5% | 84.5% |
+| ruVector + SONA | 36.3% | 68.5% | 81.5% | 84.5% |
+| logistic regression | 38.4% | 75.9% | 86.0% | 88.7% |
+
+### Still to run
+
+Baidu-ULTR click logs, LongMemEval, BEIR and ANN-Benchmarks are hosted on huggingface.co,
+ann-benchmarks.com and public.ukp.informatik.tu-darmstadt.de, which the sandbox used here
+could not reach.
+
 ## Reproduce
 
 ```bash
@@ -121,5 +163,7 @@ python3 clinc/embed.py data_full.json clinc/data
 for k in exact pgvector ruvector ruvector-sona; do node clinc/stream.mjs $k 1; done
 python3 clinc/lr.py clinc/data results/clinc/logreg.json results/clinc/exact-s1.json
 node clinc/ann.mjs
+DATASET=banking77 ...   # see Banking77 above
+PGUSER=root PGDATABASE=bench bash highway/run-all.sh   # needs pip install highway-env
 python3 summarize.py
 ```

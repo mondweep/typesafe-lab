@@ -1125,5 +1125,987 @@
     }
    ]
   }
+ },
+ "highway": {
+  "racetrack": {
+   "exact": {
+    "seeds": 4,
+    "start": [
+     42.26484579310474,
+     1.0835491457624202
+    ],
+    "late": [
+     95.14520877859776,
+     7.407263694954502
+    ],
+    "lateCrash": 0.6875,
+    "unseenStart": [
+     37.91014059234591,
+     1.5403002105622796
+    ],
+    "unseenLate": [
+     126.04641944629688,
+     20.061074967566213
+    ],
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 42.26484579310474
+     },
+     {
+      "episode": 20,
+      "ret": 46.715799753757665
+     },
+     {
+      "episode": 40,
+      "ret": 79.37782983361838
+     },
+     {
+      "episode": 60,
+      "ret": 84.45870994046496
+     },
+     {
+      "episode": 80,
+      "ret": 82.77399425651467
+     },
+     {
+      "episode": 100,
+      "ret": 91.28162426443467
+     },
+     {
+      "episode": 120,
+      "ret": 111.38000781484394
+     }
+    ]
+   },
+   "pgvector": {
+    "seeds": 4,
+    "start": [
+     42.26484579310474,
+     1.0835491457624202
+    ],
+    "late": [
+     91.07539038385396,
+     14.715956600668427
+    ],
+    "lateCrash": 0.6666666666666666,
+    "unseenStart": [
+     37.91014059234591,
+     1.5403002105622796
+    ],
+    "unseenLate": [
+     111.84545362999006,
+     13.29167917111426
+    ],
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 42.26484579310474
+     },
+     {
+      "episode": 20,
+      "ret": 42.48413369326115
+     },
+     {
+      "episode": 40,
+      "ret": 80.507592166057
+     },
+     {
+      "episode": 60,
+      "ret": 69.20614554217201
+     },
+     {
+      "episode": 80,
+      "ret": 79.08759263208714
+     },
+     {
+      "episode": 100,
+      "ret": 100.5119629640294
+     },
+     {
+      "episode": 120,
+      "ret": 93.62661555544533
+     }
+    ]
+   },
+   "ruvector": {
+    "seeds": 4,
+    "start": [
+     42.26484579310474,
+     1.0835491457624202
+    ],
+    "late": [
+     84.97044406722823,
+     8.483542596269505
+    ],
+    "lateCrash": 0.7708333333333334,
+    "unseenStart": [
+     37.91014059234591,
+     1.5403002105622796
+    ],
+    "unseenLate": [
+     124.2853612565528,
+     27.036902009834083
+    ],
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 42.26484579310474
+     },
+     {
+      "episode": 20,
+      "ret": 49.243208730476184
+     },
+     {
+      "episode": 40,
+      "ret": 52.22202051408463
+     },
+     {
+      "episode": 60,
+      "ret": 74.46286658204039
+     },
+     {
+      "episode": 80,
+      "ret": 88.72769382334602
+     },
+     {
+      "episode": 100,
+      "ret": 80.02933644479249
+     },
+     {
+      "episode": 120,
+      "ret": 86.15430193354615
+     }
+    ]
+   },
+   "ruvector-sona": {
+    "seeds": 4,
+    "start": [
+     42.26484579310474,
+     1.0835491457624202
+    ],
+    "late": [
+     92.96271141449762,
+     5.46876632624958
+    ],
+    "lateCrash": 0.6875,
+    "unseenStart": [
+     37.91014059234591,
+     1.5403002105622796
+    ],
+    "unseenLate": [
+     124.36632614401057,
+     15.357822700799248
+    ],
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 42.26484579310474
+     },
+     {
+      "episode": 20,
+      "ret": 45.40543937017932
+     },
+     {
+      "episode": 40,
+      "ret": 65.27389122344849
+     },
+     {
+      "episode": 60,
+      "ret": 75.31948388203816
+     },
+     {
+      "episode": 80,
+      "ret": 88.23030402740964
+     },
+     {
+      "episode": 100,
+      "ret": 94.48973110899571
+     },
+     {
+      "episode": 120,
+      "ret": 96.1680991070875
+     }
+    ]
+   }
+  },
+  "highway": {
+   "exact": {
+    "seeds": 4,
+    "start": [
+     9.887965102408671,
+     0.989788253617788
+    ],
+    "late": [
+     17.759563986204085,
+     0.8523584532970487
+    ],
+    "lateCrash": 0.30208333333333337,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 9.887965102408671
+     },
+     {
+      "episode": 25,
+      "ret": 16.460978506724413
+     },
+     {
+      "episode": 50,
+      "ret": 16.452840614271263
+     },
+     {
+      "episode": 75,
+      "ret": 15.69502363320543
+     },
+     {
+      "episode": 100,
+      "ret": 16.69849989972874
+     },
+     {
+      "episode": 125,
+      "ret": 18.58843731538948
+     },
+     {
+      "episode": 150,
+      "ret": 17.991754743494035
+     }
+    ]
+   },
+   "pgvector": {
+    "seeds": 4,
+    "start": [
+     9.887965102408671,
+     0.989788253617788
+    ],
+    "late": [
+     16.86855998943643,
+     1.7740842942964075
+    ],
+    "lateCrash": 0.3645833333333333,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 9.887965102408671
+     },
+     {
+      "episode": 25,
+      "ret": 16.460978506724413
+     },
+     {
+      "episode": 50,
+      "ret": 16.452840614271263
+     },
+     {
+      "episode": 75,
+      "ret": 15.75337741607244
+     },
+     {
+      "episode": 100,
+      "ret": 17.292614392656283
+     },
+     {
+      "episode": 125,
+      "ret": 17.741638040430505
+     },
+     {
+      "episode": 150,
+      "ret": 15.571427535222513
+     }
+    ]
+   },
+   "ruvector": {
+    "seeds": 4,
+    "start": [
+     9.887965102408671,
+     0.989788253617788
+    ],
+    "late": [
+     17.43499399403465,
+     1.2805253600852862
+    ],
+    "lateCrash": 0.3229166666666667,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 9.887965102408671
+     },
+     {
+      "episode": 25,
+      "ret": 16.460978506724413
+     },
+     {
+      "episode": 50,
+      "ret": 16.452840614271263
+     },
+     {
+      "episode": 75,
+      "ret": 14.355478882934786
+     },
+     {
+      "episode": 100,
+      "ret": 16.804957713892204
+     },
+     {
+      "episode": 125,
+      "ret": 18.267751731660784
+     },
+     {
+      "episode": 150,
+      "ret": 17.23227253655096
+     }
+    ]
+   },
+   "ruvector-sona": {
+    "seeds": 4,
+    "start": [
+     9.887965102408671,
+     0.989788253617788
+    ],
+    "late": [
+     17.43499399403465,
+     1.2805253600852862
+    ],
+    "lateCrash": 0.3229166666666667,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 9.887965102408671
+     },
+     {
+      "episode": 25,
+      "ret": 16.460978506724413
+     },
+     {
+      "episode": 50,
+      "ret": 16.452840614271263
+     },
+     {
+      "episode": 75,
+      "ret": 14.355478882934786
+     },
+     {
+      "episode": 100,
+      "ret": 16.804957713892204
+     },
+     {
+      "episode": 125,
+      "ret": 18.267751731660784
+     },
+     {
+      "episode": 150,
+      "ret": 17.23227253655096
+     }
+    ]
+   }
+  },
+  "merge": {
+   "exact": {
+    "seeds": 4,
+    "start": [
+     6.590241742858379,
+     0.8832653389444871
+    ],
+    "late": [
+     12.071741079612739,
+     0.4591224961347213
+    ],
+    "lateCrash": 1.0,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 6.590241742858379
+     },
+     {
+      "episode": 25,
+      "ret": 11.467550185410161
+     },
+     {
+      "episode": 50,
+      "ret": 11.636072135914901
+     },
+     {
+      "episode": 75,
+      "ret": 11.70301608959726
+     },
+     {
+      "episode": 100,
+      "ret": 11.974376945848412
+     },
+     {
+      "episode": 125,
+      "ret": 12.014812845720739
+     },
+     {
+      "episode": 150,
+      "ret": 12.226033447269064
+     }
+    ]
+   },
+   "pgvector": {
+    "seeds": 4,
+    "start": [
+     6.590241742858379,
+     0.8832653389444871
+    ],
+    "late": [
+     12.093330843687554,
+     0.612859656866144
+    ],
+    "lateCrash": 1.0,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 6.590241742858379
+     },
+     {
+      "episode": 25,
+      "ret": 11.437410314542936
+     },
+     {
+      "episode": 50,
+      "ret": 11.865798654678962
+     },
+     {
+      "episode": 75,
+      "ret": 11.74065594464555
+     },
+     {
+      "episode": 100,
+      "ret": 12.169515581512409
+     },
+     {
+      "episode": 125,
+      "ret": 11.798975148288969
+     },
+     {
+      "episode": 150,
+      "ret": 12.311501801261283
+     }
+    ]
+   },
+   "ruvector": {
+    "seeds": 4,
+    "start": [
+     6.590241742858379,
+     0.8832653389444871
+    ],
+    "late": [
+     11.98061454972719,
+     0.4640867507590459
+    ],
+    "lateCrash": 1.0,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 6.590241742858379
+     },
+     {
+      "episode": 25,
+      "ret": 11.467550185410161
+     },
+     {
+      "episode": 50,
+      "ret": 11.636072135914901
+     },
+     {
+      "episode": 75,
+      "ret": 11.70301608959726
+     },
+     {
+      "episode": 100,
+      "ret": 12.109696302449057
+     },
+     {
+      "episode": 125,
+      "ret": 11.809582352699552
+     },
+     {
+      "episode": 150,
+      "ret": 12.022564994032958
+     }
+    ]
+   },
+   "ruvector-sona": {
+    "seeds": 4,
+    "start": [
+     6.590241742858379,
+     0.8832653389444871
+    ],
+    "late": [
+     11.979572935736078,
+     0.4645681200996464
+    ],
+    "lateCrash": 1.0,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 6.590241742858379
+     },
+     {
+      "episode": 25,
+      "ret": 11.467550185410161
+     },
+     {
+      "episode": 50,
+      "ret": 11.636072135914901
+     },
+     {
+      "episode": 75,
+      "ret": 11.70301608959726
+     },
+     {
+      "episode": 100,
+      "ret": 12.109696302449057
+     },
+     {
+      "episode": 125,
+      "ret": 11.806457510726219
+     },
+     {
+      "episode": 150,
+      "ret": 12.022564994032958
+     }
+    ]
+   }
+  },
+  "roundabout": {
+   "exact": {
+    "seeds": 4,
+    "start": [
+     7.075520833333334,
+     1.0736842369671846
+    ],
+    "late": [
+     8.970052083333334,
+     0.7265473425755324
+    ],
+    "lateCrash": 0.1875,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 7.075520833333334
+     },
+     {
+      "episode": 25,
+      "ret": 8.45703125
+     },
+     {
+      "episode": 50,
+      "ret": 8.815104166666668
+     },
+     {
+      "episode": 75,
+      "ret": 7.29296875
+     },
+     {
+      "episode": 100,
+      "ret": 8.65625
+     },
+     {
+      "episode": 125,
+      "ret": 9.111979166666668
+     },
+     {
+      "episode": 150,
+      "ret": 9.141927083333334
+     }
+    ]
+   },
+   "pgvector": {
+    "seeds": 4,
+    "start": [
+     7.075520833333334,
+     1.0736842369671846
+    ],
+    "late": [
+     8.911024305555557,
+     0.6754269247307233
+    ],
+    "lateCrash": 0.19791666666666666,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 7.075520833333334
+     },
+     {
+      "episode": 25,
+      "ret": 8.45703125
+     },
+     {
+      "episode": 50,
+      "ret": 8.815104166666668
+     },
+     {
+      "episode": 75,
+      "ret": 7.29296875
+     },
+     {
+      "episode": 100,
+      "ret": 8.658854166666668
+     },
+     {
+      "episode": 125,
+      "ret": 9.111979166666668
+     },
+     {
+      "episode": 150,
+      "ret": 8.962239583333334
+     }
+    ]
+   },
+   "ruvector": {
+    "seeds": 4,
+    "start": [
+     7.075520833333334,
+     1.0736842369671846
+    ],
+    "late": [
+     9.00607638888889,
+     0.764419846249862
+    ],
+    "lateCrash": 0.17708333333333331,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 7.075520833333334
+     },
+     {
+      "episode": 25,
+      "ret": 8.45703125
+     },
+     {
+      "episode": 50,
+      "ret": 8.815104166666668
+     },
+     {
+      "episode": 75,
+      "ret": 7.29296875
+     },
+     {
+      "episode": 100,
+      "ret": 8.658854166666668
+     },
+     {
+      "episode": 125,
+      "ret": 9.114583333333334
+     },
+     {
+      "episode": 150,
+      "ret": 9.244791666666668
+     }
+    ]
+   },
+   "ruvector-sona": {
+    "seeds": 4,
+    "start": [
+     7.075520833333334,
+     1.0736842369671846
+    ],
+    "late": [
+     8.985677083333334,
+     0.7426133729826946
+    ],
+    "lateCrash": 0.1875,
+    "unseenStart": null,
+    "unseenLate": null,
+    "curve": [
+     {
+      "episode": 0,
+      "ret": 7.075520833333334
+     },
+     {
+      "episode": 25,
+      "ret": 8.45703125
+     },
+     {
+      "episode": 50,
+      "ret": 8.815104166666668
+     },
+     {
+      "episode": 75,
+      "ret": 7.29296875
+     },
+     {
+      "episode": 100,
+      "ret": 8.65625
+     },
+     {
+      "episode": 125,
+      "ret": 9.111979166666668
+     },
+     {
+      "episode": 150,
+      "ret": 9.188802083333334
+     }
+    ]
+   }
+  }
+ },
+ "banking77": {
+  "exact": [
+   {
+    "feedbackItems": 150,
+    "testAccuracy": 0.3626666666666667,
+    "onlineAccuracy": 0.26,
+    "knnMsP50": 0.042497
+   },
+   {
+    "feedbackItems": 300,
+    "testAccuracy": 0.472,
+    "onlineAccuracy": 0.36333333333333334,
+    "knnMsP50": 0.08375
+   },
+   {
+    "feedbackItems": 600,
+    "testAccuracy": 0.5813333333333334,
+    "onlineAccuracy": 0.42,
+    "knnMsP50": 0.165876
+   },
+   {
+    "feedbackItems": 1200,
+    "testAccuracy": 0.6853333333333333,
+    "onlineAccuracy": 0.5275,
+    "knnMsP50": 0.332017
+   },
+   {
+    "feedbackItems": 2400,
+    "testAccuracy": 0.748,
+    "onlineAccuracy": 0.6325,
+    "knnMsP50": 0.695816
+   },
+   {
+    "feedbackItems": 4800,
+    "testAccuracy": 0.8133333333333334,
+    "onlineAccuracy": 0.6935416666666666,
+    "knnMsP50": 1.407434
+   },
+   {
+    "feedbackItems": 9600,
+    "testAccuracy": 0.8393333333333334,
+    "onlineAccuracy": 0.7540625,
+    "knnMsP50": 2.791653
+   },
+   {
+    "feedbackItems": 10003,
+    "testAccuracy": 0.846,
+    "onlineAccuracy": 0.7561731480555833,
+    "knnMsP50": 2.900455
+   }
+  ],
+  "pgvector": [
+   {
+    "feedbackItems": 150,
+    "testAccuracy": 0.3626666666666667,
+    "onlineAccuracy": 0.26,
+    "knnMsP50": 0.225666
+   },
+   {
+    "feedbackItems": 300,
+    "testAccuracy": 0.472,
+    "onlineAccuracy": 0.36333333333333334,
+    "knnMsP50": 0.275044
+   },
+   {
+    "feedbackItems": 600,
+    "testAccuracy": 0.5813333333333334,
+    "onlineAccuracy": 0.42,
+    "knnMsP50": 0.260683
+   },
+   {
+    "feedbackItems": 1200,
+    "testAccuracy": 0.6853333333333333,
+    "onlineAccuracy": 0.5275,
+    "knnMsP50": 0.390634
+   },
+   {
+    "feedbackItems": 2400,
+    "testAccuracy": 0.7473333333333333,
+    "onlineAccuracy": 0.6325,
+    "knnMsP50": 0.380771
+   },
+   {
+    "feedbackItems": 4800,
+    "testAccuracy": 0.8133333333333334,
+    "onlineAccuracy": 0.6939583333333333,
+    "knnMsP50": 0.535902
+   },
+   {
+    "feedbackItems": 9600,
+    "testAccuracy": 0.8393333333333334,
+    "onlineAccuracy": 0.7538541666666667,
+    "knnMsP50": 0.573549
+   },
+   {
+    "feedbackItems": 10003,
+    "testAccuracy": 0.846,
+    "onlineAccuracy": 0.7558732380285914,
+    "knnMsP50": 0.570832
+   }
+  ],
+  "ruvector": [
+   {
+    "feedbackItems": 150,
+    "testAccuracy": 0.3626666666666667,
+    "onlineAccuracy": 0.26,
+    "knnMsP50": 0.136405
+   },
+   {
+    "feedbackItems": 300,
+    "testAccuracy": 0.472,
+    "onlineAccuracy": 0.36333333333333334,
+    "knnMsP50": 0.151385
+   },
+   {
+    "feedbackItems": 600,
+    "testAccuracy": 0.5813333333333334,
+    "onlineAccuracy": 0.42,
+    "knnMsP50": 0.209357
+   },
+   {
+    "feedbackItems": 1200,
+    "testAccuracy": 0.6846666666666666,
+    "onlineAccuracy": 0.5275,
+    "knnMsP50": 0.170168
+   },
+   {
+    "feedbackItems": 2400,
+    "testAccuracy": 0.7473333333333333,
+    "onlineAccuracy": 0.6325,
+    "knnMsP50": 0.194048
+   },
+   {
+    "feedbackItems": 4800,
+    "testAccuracy": 0.8146666666666667,
+    "onlineAccuracy": 0.6935416666666666,
+    "knnMsP50": 0.17647
+   },
+   {
+    "feedbackItems": 9600,
+    "testAccuracy": 0.8393333333333334,
+    "onlineAccuracy": 0.7532291666666666,
+    "knnMsP50": 0.204444
+   },
+   {
+    "feedbackItems": 10003,
+    "testAccuracy": 0.8453333333333334,
+    "onlineAccuracy": 0.7552734179746076,
+    "knnMsP50": 0.20876
+   }
+  ],
+  "ruvector-sona": [
+   {
+    "feedbackItems": 150,
+    "testAccuracy": 0.3626666666666667,
+    "onlineAccuracy": 0.26,
+    "knnMsP50": 0.165435,
+    "sonaDrift": 2.9802322387695312e-08
+   },
+   {
+    "feedbackItems": 300,
+    "testAccuracy": 0.472,
+    "onlineAccuracy": 0.36333333333333334,
+    "knnMsP50": 0.19263,
+    "sonaDrift": 8.940696716308594e-08
+   },
+   {
+    "feedbackItems": 600,
+    "testAccuracy": 0.5813333333333334,
+    "onlineAccuracy": 0.42,
+    "knnMsP50": 0.258039,
+    "sonaDrift": 2.2696772533249583e-07
+   },
+   {
+    "feedbackItems": 1200,
+    "testAccuracy": 0.6846666666666666,
+    "onlineAccuracy": 0.5275,
+    "knnMsP50": 0.212527,
+    "sonaDrift": 5.801892976144488e-07
+   },
+   {
+    "feedbackItems": 2400,
+    "testAccuracy": 0.7473333333333333,
+    "onlineAccuracy": 0.6325,
+    "knnMsP50": 0.206771,
+    "sonaDrift": 1.4164727495093519e-06
+   },
+   {
+    "feedbackItems": 4800,
+    "testAccuracy": 0.8146666666666667,
+    "onlineAccuracy": 0.6935416666666666,
+    "knnMsP50": 0.234173,
+    "sonaDrift": 3.0850802170294603e-06
+   },
+   {
+    "feedbackItems": 9600,
+    "testAccuracy": 0.8393333333333334,
+    "onlineAccuracy": 0.7532291666666666,
+    "knnMsP50": 0.235192,
+    "sonaDrift": 7.208404961412506e-06
+   },
+   {
+    "feedbackItems": 10003,
+    "testAccuracy": 0.8453333333333334,
+    "onlineAccuracy": 0.7552734179746076,
+    "knnMsP50": 0.244731,
+    "sonaDrift": 7.584207988750013e-06
+   }
+  ],
+  "logreg": [
+   {
+    "feedbackItems": 150,
+    "testAccuracy": 0.384
+   },
+   {
+    "feedbackItems": 300,
+    "testAccuracy": 0.5066666666666667
+   },
+   {
+    "feedbackItems": 600,
+    "testAccuracy": 0.648
+   },
+   {
+    "feedbackItems": 1200,
+    "testAccuracy": 0.7593333333333333
+   },
+   {
+    "feedbackItems": 2400,
+    "testAccuracy": 0.826
+   },
+   {
+    "feedbackItems": 4800,
+    "testAccuracy": 0.86
+   },
+   {
+    "feedbackItems": 9600,
+    "testAccuracy": 0.8853333333333333
+   },
+   {
+    "feedbackItems": 10003,
+    "testAccuracy": 0.8873333333333333
+   }
+  ]
  }
 }

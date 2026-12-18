@@ -4,6 +4,7 @@ Hugging Face is not reachable from the evaluation sandbox, so instead of a pretr
 sentence model we fit TF-IDF (word 1-2 grams + char 3-5 grams) and a 256-d truncated SVD
 on the TRAIN text only, then L2-normalise. Every arm uses these same vectors.
 usage: python3 clinc/embed.py path/to/data_full.json clinc/data
+       python3 clinc/embed.py banking77 path/to/train.csv path/to/test.csv banking77/data
 """
 import json, sys, os
 import numpy as np
@@ -11,10 +12,15 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.decomposition import TruncatedSVD
 from sklearn.pipeline import make_union
 
-src, out = sys.argv[1], sys.argv[2]
+if sys.argv[1] == "banking77":
+    import csv
+    rd = lambda f: [(r["text"], r["category"]) for r in csv.DictReader(open(f))]
+    train, test, out = rd(sys.argv[2]), rd(sys.argv[3]), sys.argv[4]
+else:
+    src, out = sys.argv[1], sys.argv[2]
+    d = json.load(open(src))
+    train, test = d["train"], d["test"]
 os.makedirs(out, exist_ok=True)
-d = json.load(open(src))
-train, test = d["train"], d["test"]
 labels = sorted({l for _, l in train})
 lid = {l: i for i, l in enumerate(labels)}
 vec = make_union(TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=2),

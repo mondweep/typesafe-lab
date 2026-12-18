@@ -9,7 +9,8 @@ import { makeMemory } from '../backends.mjs';
 import { rng } from '../racing/sim.mjs';
 
 const [kind = 'exact', seedArg = '1'] = process.argv.slice(2);
-const dir = new URL('./data/', import.meta.url);
+const DATASET = process.env.DATASET || 'clinc'; // 'clinc' or 'banking77'
+const dir = new URL(DATASET === 'clinc' ? './data/' : '../banking77/data/', import.meta.url);
 const meta = JSON.parse(fs.readFileSync(new URL('meta.json', dir)));
 const D = meta.dim;
 const load = (f, n) => { const b = fs.readFileSync(new URL(f, dir)); const a = new Float32Array(b.buffer, b.byteOffset, n * D); return (i) => a.subarray(i * D, (i + 1) * D); };
@@ -40,8 +41,8 @@ for (const i of order) {
   if (seen > 0) { const p = vote(await mem.knn(v, K)); if (p === y) onlineHits++; if (mem.learn) mem.learn([v], [p === y ? 1 : 0], p === y ? 1 : 0); }
   await mem.add([{ v, a: y, g: 0 }]);
   seen++;
-  if (CHECK.has(seen)) await check();
+  if (CHECK.has(seen) || seen === order.length) await check();
 }
-fs.mkdirSync(new URL('../results/clinc/', import.meta.url), { recursive: true });
-fs.writeFileSync(new URL(`../results/clinc/${kind}-s${seedArg}.json`, import.meta.url), JSON.stringify({ kind, backend: mem.name, version: mem.version, K, testSample: testIdx.length, curve, streamOrder: order, testIdx, sona: mem.stats ? mem.stats() : undefined }, null, 1));
+fs.mkdirSync(new URL(`../results/${DATASET}/`, import.meta.url), { recursive: true });
+fs.writeFileSync(new URL(`../results/${DATASET}/${kind}-s${seedArg}.json`, import.meta.url), JSON.stringify({ kind, backend: mem.name, version: mem.version, K, testSample: testIdx.length, curve, streamOrder: order, testIdx, sona: mem.stats ? mem.stats() : undefined }, null, 1));
 await mem.close();

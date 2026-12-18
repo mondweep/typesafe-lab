@@ -12,7 +12,7 @@ Xtr = np.fromfile(f"{d}/train.f32", dtype=np.float32).reshape(-1, D); ytr = np.a
 Xte = np.fromfile(f"{d}/test.f32", dtype=np.float32).reshape(-1, D); yte = np.array(m["test"])
 ref = json.load(open(sys.argv[3])); order = np.array(ref['streamOrder']); tsel = np.array(ref['testIdx'])
 curve = []
-for n in [150, 300, 600, 1200, 2400, 4800, 9600, 15000]:
+for n in [c['feedbackItems'] for c in ref['curve']]:
     idx = order[:n]
     clf = LogisticRegression(C=20, max_iter=2000).fit(Xtr[idx], ytr[idx])
     acc = float((clf.predict(Xte[tsel]) == yte[tsel]).mean())
